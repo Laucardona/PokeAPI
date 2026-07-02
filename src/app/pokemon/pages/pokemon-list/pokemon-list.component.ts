@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 
 import { Pokemon } from '../../models/pokemon.model';
-
 import { PokemonService } from '../../../core/services/pokemon.service';
 
 @Component({
@@ -19,9 +18,11 @@ export class PokemonListComponent implements OnInit {
 
   offset = 0;
 
-  totalPokemons = 0;
+  totalPokemons = 1302;
 
-  constructor(private pokemonService: PokemonService) { }
+  constructor(
+    private pokemonService: PokemonService
+  ) {}
 
   ngOnInit(): void {
 
@@ -35,15 +36,13 @@ export class PokemonListComponent implements OnInit {
 
     this.error = '';
 
-    this.pokemonService.getPokemons(this.offset)
-
+    this.pokemonService
+      .getPokemons(this.offset)
       .subscribe({
 
         next: (response) => {
 
-          this.pokemons = response.pokemons;
-
-          this.totalPokemons = response.total;
+          this.pokemons = response;
 
           this.loading = false;
 
@@ -51,7 +50,7 @@ export class PokemonListComponent implements OnInit {
 
         error: () => {
 
-          this.error = 'No fue posible cargar la información.';
+          this.error = 'No fue posible cargar los Pokémon.';
 
           this.loading = false;
 

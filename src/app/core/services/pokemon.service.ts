@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 import { Observable, forkJoin, throwError } from 'rxjs';
-import { switchMap, map, catchError } from 'rxjs/operators';
+import { switchMap, map, catchError, shareReplay } from 'rxjs/operators';
 
 import {
   Pokemon,
@@ -16,13 +16,12 @@ export class PokemonService {
 
   private apiUrl = 'https://pokeapi.co/api/v2/pokemon';
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
-  getPokemons(offset: number = 0): Observable<{ pokemons: Pokemon[], total: number }> {
+  getPokemons(offset: number = 0): Observable<Pokemon[]> {
 
     return this.http
       .get<PokemonResponse>(`${this.apiUrl}?limit=20&offset=${offset}`)
-
       .pipe(
 
         switchMap(response => {
@@ -31,23 +30,17 @@ export class PokemonService {
             this.http.get<Pokemon>(item.url)
           );
 
-          return forkJoin(requests).pipe(
-
-            map(pokemons => ({
-
-              pokemons,
-
-              total: response.count
-
-            }))
-
-          );
+          return forkJoin(requests);
 
         }),
 
+        map(pokemons => pokemons),
+
+        shareReplay(1),
+
         catchError(error => {
 
-          console.error(error);
+          console.error('Error al obtener Pokémon', error);
 
           return throwError(() => error);
 
