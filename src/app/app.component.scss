@@ -1,0 +1,107 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:host{
+
+    display:block;
+
+    min-height:100vh;
+
+    background:#f6f7fb;
+
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+
+}
+
+.app-container{
+
+    width:100%;
+
+    max-width:1450px;
+
+    margin:auto;
+
+    padding:35px;
+
+}
+
+.header{
+
+    background:#ffffff;
+
+    border:1px solid #e5e7eb;
+
+    border-radius:16px;
+
+    padding:30px 40px;
+
+    margin-bottom:35px;
+
+    box-shadow:0 4px 18px rgba(15,23,42,.05);
+
+}
+
+.header-content{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.header h1{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:#1f2937;
+
+    margin-bottom:8px;
+
+    letter-spacing:.5px;
+
+}
+
+.header p{
+
+    color:#6b7280;
+
+    font-size:15px;
+
+    line-height:1.6;
+
+}
+
+main{
+
+    width:100%;
+
+}
+
+@media(max-width:768px){
+
+    .app-container{
+
+        padding:18px;
+
+    }
+
+    .header{
+
+        padding:22px;
+
+    }
+
+    .header h1{
+
+        font-size:28px;
+
+    }
+
+}

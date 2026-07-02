@@ -1,0 +1,103 @@
+<div class="pokemon-card">
+
+    <div class="pokemon-image">
+
+        <img
+            [src]="pokemon.sprites.front_default"
+            [alt]="pokemon.name">
+
+    </div>
+
+    <div class="pokemon-body">
+
+        <div class="pokemon-header">
+
+            <div>
+
+                <h3>{{ pokemon.name | titlecase }}</h3>
+
+                <small>#{{ pokemon.id }}</small>
+
+            </div>
+
+            <span class="badge">
+
+                {{ pokemon.types[0].type.name }}
+
+            </span>
+
+        </div>
+
+        <div class="pokemon-stats">
+
+            <div class="stat">
+
+                <span class="label">
+
+                    Altura
+
+                </span>
+
+                <span class="value">
+
+                    {{ pokemon.height / 10 }} m
+
+                </span>
+
+            </div>
+
+            <div class="stat">
+
+                <span class="label">
+
+                    Peso
+
+                </span>
+
+                <span class="value">
+
+                    {{ pokemon.weight / 10 }} kg
+
+                </span>
+
+            </div>
+
+            <div class="stat">
+
+                <span class="label">
+
+                    Experiencia
+
+                </span>
+
+                <span class="value">
+
+                    {{ pokemon.base_experience }}
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="abilities">
+
+            <h4>Habilidades</h4>
+
+            <div class="ability-list">
+
+                <span
+                    class="ability"
+                    *ngFor="let ability of pokemon.abilities">
+
+                    {{ ability.ability.name | titlecase }}
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

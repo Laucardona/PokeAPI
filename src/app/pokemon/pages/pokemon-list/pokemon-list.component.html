@@ -1,0 +1,75 @@
+<section class="page-info">
+
+    <div class="page-title">
+
+        <h2>Listado de Pokémon</h2>
+
+        <p>
+            Mostrando
+            {{ offset + 1 }}
+            -
+            {{ offset + pokemons.length }}
+            de
+            {{ totalPokemons }}
+            registros
+        </p>
+
+    </div>
+
+</section>
+
+<div class="loading" *ngIf="loading">
+
+    <app-spinner></app-spinner>
+
+</div>
+
+<div class="error" *ngIf="error">
+
+    {{ error }}
+
+</div>
+
+<section
+    class="pokemon-grid"
+    *ngIf="!loading && !error">
+
+    <app-pokemon-card
+
+        *ngFor="let pokemon of pokemons"
+
+        [pokemon]="pokemon">
+
+    </app-pokemon-card>
+
+</section>
+
+<footer class="pagination">
+
+    <button
+
+        (click)="anterior()"
+
+        [disabled]="offset===0">
+
+        Anterior
+
+    </button>
+
+    <div class="page-number">
+
+        Página {{ (offset / 20) + 1 }}
+
+    </div>
+
+    <button
+
+        (click)="siguiente()"
+
+        [disabled]="offset + 20 >= totalPokemons">
+
+        Siguiente
+
+    </button>
+
+</footer>
